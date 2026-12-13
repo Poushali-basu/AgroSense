@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AgroSense model performance — accuracy, F1 scores, and feature importance for crop and soil models.">
+  <title>Performance · AgroSense</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/inner.css">
+</head>
+<body>
+
+  <div class="ambient ambient-1" aria-hidden="true"></div>
+  <div class="ambient ambient-2" aria-hidden="true"></div>
+
+  <button class="mobile-nav-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+  <div class="app">
+
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="sidebar" id="sidebar">
+      <a href="/pages/dashboard.html" class="brand">
+        <div class="brand-icon" aria-hidden="true">🌱</div>
+        <span class="brand-name">Agro<span>Sense</span></span>
+      </a>
+      <span class="nav-label">Main</span>
+      <nav class="nav" id="nav" aria-label="Main navigation"></nav>
+      <div class="sidebar-footer" id="sidebarFooter">
+        <div class="user-pill">
+          <div class="user-avatar" id="userAvatar">?</div>
+          <div class="user-info">
+            <span class="user-name" id="sidebarUsername">Loading…</span>
+            <span class="user-role">Farmer / Analyst</span>
+          </div>
+        </div>
+        <button class="btn-logout" id="logoutBtn" type="button">⇦ Sign out</button>
+      </div>
+    </aside>
+
+    <!-- ══ MAIN ══ -->
+    <main class="content" id="main">
+
+      <header class="page-head anim-fade-up">
+        <div class="page-head-row">
+          <div>
+            <h1>Model <span class="hi">Performance</span></h1>
+            <p>Real numbers measured on data the models never saw during training.</p>
+          </div>
+          <div class="stat-row">
+            <span class="stat-chip"><span class="dot"></span>Live metrics</span>
+          </div>
+        </div>
+      </header>
+
+      <p class="muted anim-fade-up" id="loading" style="animation-delay:0.1s;">
+        <span style="animation:shimmer 1.6s infinite;display:inline-block;width:180px;height:18px;border-radius:8px;" class="skeleton"></span>
+      </p>
+
+    </main>
+  </div>
+
+  <div id="toasts" aria-live="assertive"></div>
+  <div id="sidebarOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:150;backdrop-filter:blur(4px);" aria-hidden="true"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/performance.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="/js/inner.js"></script>
+  <script>
+    const toggle  = document.getElementById('mobileToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    toggle?.addEventListener('click', () => {
+      const isOpen = sidebar.classList.toggle('open');
+      overlay.style.display = isOpen ? 'block' : 'none';
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    overlay?.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

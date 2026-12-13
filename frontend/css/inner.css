@@ -1,0 +1,148 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap");
+/* inner.css - landing-page theme for Dashboard, Upload, Performance, Charts
+   1 colours+base  2 header  3 banner+strip  4 cards  5 buttons+forms  6 effects  7 mobile */
+
+/* 1 colours + base (overrides style.css) */
+:root{--yellow:#fff1a1;--forest:#2d4029;--mint:#fff1a1;--leaf:#bef264;--lime:#d9f27a;
+  --text:#f3f1ec;--muted:#b9c4a8;--edge:rgba(255,255,255,.18)}
+body{font-family:"DM Sans",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:hidden;
+  background:linear-gradient(160deg,#243520,#2d4029 45%,#3a5230);background-attachment:fixed}
+body::before{background:radial-gradient(circle,rgba(255,241,161,.2),transparent 70%)}
+body::after{background:radial-gradient(circle,rgba(163,201,106,.38),transparent 70%)}
+h2{font-size:1.6rem;font-weight:500;letter-spacing:-.01em}
+#px{position:fixed;inset:0;z-index:0;pointer-events:none}
+.app{display:block;max-width:1200px;margin:0 auto;padding:112px 22px 70px;position:relative;z-index:1}
+.content{gap:26px}
+
+/* 2 header (the old sidebar, turned into a top bar) */
+.app .sidebar{position:fixed;top:18px;left:3.5vw;right:3.5vw;height:70px;width:auto;z-index:900;
+  flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:0 22px;
+  border-radius:20px;background:rgba(22,38,22,.5)}
+.app .brand{cursor:pointer}
+.app .nav{flex-direction:row;gap:4px}
+.app .nav a{padding:9px 18px;border-radius:999px;font-size:.92rem}
+.app .nav a.active{background:var(--yellow);color:#27350f;box-shadow:none}
+.app .side-foot{margin-top:0;flex-direction:row;align-items:center;gap:14px}
+
+/* 3 banner + moving strip */
+.page-head{position:relative;overflow:hidden;min-height:290px;padding:40px;border-radius:28px;
+  display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--edge);
+  background:linear-gradient(135deg,#3f6b2c,#2d4029)}
+.page-head h1{font-size:clamp(2.4rem,5.6vw,4.8rem);font-weight:500;line-height:1.02;letter-spacing:-.035em}
+.page-head p{max-width:520px;font-size:1.02rem}
+.ph-img{position:absolute;left:-3%;top:-8%;width:106%;height:116%;object-fit:cover;z-index:0}
+.page-head::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(20,32,18,.15),rgba(20,32,18,.88))}
+.page-head>*:not(.ph-img){position:relative;z-index:2}
+.strip{overflow:hidden;border-radius:20px}
+.strip-track{display:flex;width:max-content}
+.pi{flex:none;height:54px;margin-right:14px;border-radius:16px;overflow:hidden;display:grid;place-items:center}
+.pi.t{background:var(--yellow);color:#27350f;padding:0 26px;font-weight:500}
+.pi.i{width:130px;background:linear-gradient(135deg,#a3c96a,#2d4029)}
+.pi img{width:100%;height:100%;object-fit:cover}
+
+/* 4 cards */
+.glass{position:relative;background:rgba(255,255,255,.07);border-radius:24px}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,241,161,.15),transparent 55%)}
+.glass:hover::before{opacity:1}
+.app .pick,.app .pick:hover,.app .metric{transition:transform .2s ease-out,background .4s,border-color .4s;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px))}
+.app .pick:hover{--ty:-6px}
+.pick{min-height:340px;overflow:hidden}
+.pick>*:not(.pick-img){position:relative;z-index:1;max-width:58%}
+.pick-img{position:absolute;right:0;bottom:0;width:42%;height:54%;object-fit:cover;z-index:0;
+  border-top-left-radius:28px;background:linear-gradient(135deg,#c8e29a,#5d8a3a);transition:transform .6s}
+.pick:hover .pick-img{transform:scale(1.08)}
+.tag{color:var(--yellow);background:rgba(255,241,161,.14);border-color:rgba(255,241,161,.4)}
+.app .metric:hover{background:var(--yellow);border-color:transparent}
+.metric:hover .label,.metric:hover .sub{color:#4b5240}
+.metric:hover .value{color:#27350f;text-shadow:none}
+th{background:rgba(255,241,161,.16)}
+.bar-fill{background:linear-gradient(90deg,#a3c96a,var(--yellow))}
+.drop{border-color:rgba(255,241,161,.55)}
+.drop:hover,.drop.over{background:rgba(255,241,161,.12);border-color:var(--yellow)}
+
+/* 5 buttons + forms (butter-yellow liquid glass) */
+.btn{color:#27350f;border:1px solid rgba(255,255,255,.75);background:linear-gradient(135deg,#fff8c8,#f2d85a);
+  box-shadow:inset 0 1px 1px #fff,inset 0 -10px 18px rgba(170,130,0,.3),0 10px 22px rgba(0,0,0,.3)}
+.btn.ghost{color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);box-shadow:none}
+.btn.ghost::before{opacity:.35}
+input:focus,select:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,241,161,.25)}
+
+/* 6 effects: cursor + page transition */
+html.has-cursor,html.has-cursor *{cursor:none!important}
+html.has-cursor input,html.has-cursor select{cursor:auto!important}
+.dot,.ring{position:fixed;left:0;top:0;pointer-events:none;z-index:10000;opacity:0;border-radius:50%;mix-blend-mode:difference}
+.dot{width:8px;height:8px;background:#fff}
+.ring{width:38px;height:38px;border:1.5px solid #fff;transition:width .25s,height .25s,background .25s,opacity .25s}
+.cursor-on .dot,.cursor-on .ring{opacity:1}
+.ring.big{width:66px;height:66px;background:rgba(255,255,255,.2)}
+.wipe{position:fixed;inset:0;z-index:9999;background:var(--forest);display:grid;place-items:center;pointer-events:none}
+.wipe-in{display:grid;gap:14px;justify-items:center}
+.wipe-logo{font-size:clamp(3rem,10vw,7rem);font-weight:700;letter-spacing:-.04em;color:var(--yellow)}
+.wipe-name{color:#d9e4c6;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+.wipe-bar{display:block;width:min(260px,60vw);height:3px;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.18)}
+.wipe-bar u{display:block;height:100%;background:var(--yellow);transform-origin:0 50%;transform:scaleX(0)}
+
+/* 7 mobile */
+@media(max-width:900px){
+  .app{padding:150px 14px 60px}
+  .app .sidebar{height:auto;flex-wrap:wrap;justify-content:center;padding:12px 16px}
+  .app .nav{flex-wrap:wrap;justify-content:center}
+  .who{display:none}
+  .page-head{min-height:230px;padding:26px}
+  .pick>*:not(.pick-img){max-width:100%}
+  .pick-img{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ===== 8 header fix (v2): nothing clipped, compact profile + Sign out ===== */
+.app .sidebar{height:70px;overflow:visible!important;display:flex;flex-direction:row;flex-wrap:nowrap;
+  align-items:center;gap:12px;padding:0 16px}
+.app .sidebar>*{margin:0!important;flex:0 0 auto;min-width:0}
+.app .sidebar .brand,.app .sidebar .brand *{white-space:nowrap}
+
+/* the small "MAIN" caption only wastes space */
+.app .sidebar .nav-label,.app .sidebar .nav-title,.app .sidebar .section-label,
+.app .sidebar .side-label{display:none!important}
+
+/* menu links: always show the full word, never clip */
+.app .sidebar .nav{flex:1 1 auto;display:flex;flex-direction:row;flex-wrap:nowrap;
+  justify-content:center;align-items:center;gap:4px;overflow:visible!important;min-width:0}
+.app .sidebar .nav a{flex:0 0 auto!important;width:auto!important;max-width:none!important;
+  overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;
+  display:inline-flex;align-items:center;gap:8px;padding:8px 12px;font-size:.9rem;line-height:1.2}
+.app .sidebar .nav a *{overflow:visible!important;text-overflow:clip!important;
+  white-space:nowrap!important;max-width:none!important}
+
+/* profile + Log out: one row, small, and the name stays readable */
+.app .sidebar .side-foot,.app .sidebar [class*="foot"]{display:flex!important;flex-direction:row!important;
+  flex-wrap:nowrap!important;align-items:center;gap:10px;flex:0 0 auto;width:auto!important;
+  height:auto!important;margin:0!important;padding:0!important;overflow:visible!important}
+#sidebarUsername{display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;font-size:.92rem;line-height:1.25}
+.app .sidebar .role,.app .sidebar .user-role,.app .sidebar #sidebarRole,
+.app .sidebar .side-role{white-space:nowrap;font-size:.74rem;line-height:1.2}
+#logoutBtn{width:auto!important;min-width:0!important;height:38px!important;
+  padding:0 16px!important;font-size:.85rem!important;line-height:1!important;
+  display:inline-flex!important;align-items:center;justify-content:center;gap:6px;
+  white-space:nowrap;flex:0 0 auto;border-radius:999px}
+
+@media(max-width:1500px){.nav-icon{display:none}
+  .app .sidebar .role,.app .sidebar .user-role,.app .sidebar #sidebarRole,.app .sidebar .side-role{display:none}}
+@media(max-width:1180px){   /* narrow screens: header wraps onto two rows instead of clipping */
+  .app{padding-top:150px}
+  .app .sidebar{height:auto;min-height:70px;flex-wrap:wrap;justify-content:center;padding:10px 16px}
+  .app .sidebar .nav{flex:1 1 100%;order:3;flex-wrap:wrap}
+}
+
+/* ===== 9 glowing floating leaves (unchanged) ===== */
+#leaves{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.lw{position:absolute;will-change:transform}
+.leaf{width:var(--s);height:var(--s);border-radius:50% 0 50% 0;opacity:.55;filter:blur(var(--b));
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  box-shadow:0 0 22px var(--glow),0 0 55px var(--glow);
+  animation:leafFloat var(--t) ease-in-out infinite alternate}
+@keyframes leafFloat{from{transform:translateY(0) rotate(var(--r))}
+  to{transform:translateY(-34px) rotate(calc(var(--r) + 40deg))}}

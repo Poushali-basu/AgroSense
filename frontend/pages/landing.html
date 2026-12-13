@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroSense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/landing.css">
+</head>
+<body>
+  <div class="wipe" id="wipe"></div>
+  <div class="progress" id="progress"></div>
+  <div class="dot" id="dot"></div><div class="ring" id="ring"></div>
+  <div class="follow" id="follow">Open</div>
+
+  <!-- HEADER -->
+  <header class="nav-glass" id="header">
+    <a class="logo" href="#home"><span class="logo-mark"></span>AgroSense</a>
+    <nav id="menu">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#soil">Soil</a>
+      <a href="#crop">Crop</a><a href="#shop">Shop</a><a href="#contact">Contacts</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="searchBtn" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <div class="profile" id="profile">
+        <button class="pill-btn" id="profileBtn">Loading...</button>
+        <div class="drop-menu">
+          <a href="/pages/dashboard.html">Dashboard</a>
+          <a href="/pages/upload.html">Upload</a>
+          <a href="/pages/performance.html">Performance</a>
+          <a href="/pages/charts.html">Charts</a>
+          <button id="logoutBtn">Log out</button>
+        </div>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="hero" id="home">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="/assets/img/hero-poster.jpg">
+        <source src="/assets/video/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero-shade"></div>
+      <h1 class="hero-title" id="heroTitle">Cultivating a Sustainable Future</h1>
+      <p class="hero-copy" id="heroCopy">We are committed to growing more than crops — we’re growing a better future for people, communities, and the planet.</p>
+      <div class="hero-bottom">
+        <a class="btn-white" href="#mission">● More About Us</a>
+        <span class="call">Call Us: <a href="tel:+918000012345">+91 80000 12345</a></span>
+      </div>
+      <button class="hero-card" id="playCard" aria-label="Play video">
+        <img src="/assets/img/field-card.jpg" alt="">
+        <span class="play">▶</span><b>From Field To Market</b>
+      </button>
+    </section>
+
+    <!-- 2. MISSION -->
+    <section class="mission" id="mission">
+      <div class="wrap two">
+        <div>
+          <span class="tag">About AgroSense</span>
+          <h2 id="missionTitle">Our Mission: Smarter Soil Decisions for Better Harvests</h2>
+        </div>
+        <div>
+          <p>AgroSense turns soil readings and field photos into clear decisions. Enter nitrogen, phosphorus, potassium, pH and weather values, or upload a soil photo, and our machine-learning models suggest the crop that fits best and show where your soil needs help. Built for farmers and useful for students, gardeners and anyone curious about growing things.</p>
+          <a class="btn-yellow" href="/pages/dashboard.html">● Try our Tools</a>
+        </div>
+      </div>
+      <div class="orbs" id="orbs">
+        <div class="big-word"><div class="bw-track"><span>From Seed to Harvest .&nbsp;</span><span>From Seed to Harvest .&nbsp;</span></div></div>
+        <div class="orb" data-depth="26" style="--s:270px;left:-3%;top:50px"><div class="orb-in"><img src="/assets/img/m1.jpg" alt=""></div></div>
+        <div class="orb" data-depth="40" style="--s:110px;left:21%;top:20px"><div class="orb-in"><img src="/assets/img/m2.jpg" alt=""></div></div>
+        <div class="orb" data-depth="18" style="--s:250px;left:28%;top:190px"><div class="orb-in"><img src="/assets/img/m3.jpg" alt=""></div></div>
+        <div class="orb" data-depth="34" style="--s:160px;left:46%;top:40px"><div class="orb-in"><img src="/assets/img/m4.jpg" alt=""></div></div>
+        <div class="orb" data-depth="44" style="--s:110px;left:52%;top:290px"><div class="orb-in"><img src="/assets/img/m5.jpg" alt=""></div></div>
+        <div class="orb" data-depth="16" style="--s:320px;left:60%;top:110px"><div class="orb-in"><img src="/assets/img/m6.jpg" alt=""></div></div>
+        <div class="orb" data-depth="30" style="--s:230px;left:86%;top:30px"><div class="orb-in"><img src="/assets/img/m7.jpg" alt=""></div></div>
+        <div class="orb" data-depth="38" style="--s:140px;left:-1%;top:440px"><div class="orb-in"><img src="/assets/img/m8.jpg" alt=""></div></div>
+      </div>
+    </section>
+
+    <!-- 3. OFFERS -->
+    <section class="offers" id="offers">
+      <div class="wrap">
+        <span class="tag dark">What we offer</span>
+        <h2 class="sec-title" id="offersTitle">What AgroSense Offers You</h2>
+        <div class="o-grid">
+          <a class="o-card" href="/pages/dashboard.html#soil" style="--hv:#fff1a1" data-tilt>
+            <small>01</small><h3>Soil Analysis</h3>
+            <p>Check N, P, K, pH and weather values against what each crop needs.</p>
+            <span class="o-arrow">→</span>
+            <img class="o-img" src="/assets/img/offer-soil.jpg" alt="Soil in hands">
+          </a>
+          <a class="o-card" href="/pages/dashboard.html#crop" style="--hv:#d9ecb4" data-tilt>
+            <small>02</small><h3>Crop Recommendation</h3>
+            <p>The model names the best crop for your field with a confidence score.</p>
+            <span class="o-arrow">→</span>
+            <img class="o-img" src="/assets/img/offer-crop.jpg" alt="Wheat">
+          </a>
+          <a class="o-card" href="#shop" style="--hv:#ffe1b8" data-tilt>
+            <small>03</small><h3>Crop Protection</h3>
+            <p>Simple advice and shop items to protect plants from pests and weak soil.</p>
+            <span class="o-arrow">→</span>
+            <img class="o-img" src="/assets/img/offer-protect.jpg" alt="Seeds">
+          </a>
+        </div>
+        <p class="offers-note">We combine smart technology with proven farming methods. <a href="/pages/dashboard.html">Open the dashboard</a></p>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT -->
+    <section class="about" id="about">
+      <img class="about-bg" id="aboutBg" src="/assets/img/about-bg.jpg" alt="">
+      <h2 class="about-word" id="aboutWord">ABOUT</h2>
+      <div class="stats" id="stats">
+        <div class="stat s1"><div class="num"><span data-i="0">0</span><sup>%</sup></div><p>Crop model accuracy on unseen test data</p></div>
+        <div class="stat s2"><div class="num"><span data-i="1">0</span><sup>%</sup></div><p>Cross-validated accuracy (5 folds)</p></div>
+        <div class="stat s3"><div class="num"><span data-i="2">0</span><sup id="s3unit">%</sup></div><p id="s3label">Soil photo model accuracy</p></div>
+        <div class="stat s4"><div class="num"><span data-i="3">0</span></div><p>Crops the model can recommend</p></div>
+      </div>
+      <div class="about-text">
+        <span class="tag">About the project</span>
+        <h2>Data-driven help for every field</h2>
+        <p>AgroSense is a final-year project that combines a crop-recommendation model trained on 2,200 records with a soil-photo classifier. Every number above is read live from the trained models, not typed in by hand.</p>
+      </div>
+    </section>
+
+    <!-- 5. SOIL & CROP -->
+    <section class="solutions" id="solutions">
+      <div class="sol-head">
+        <span class="tag">Our farming solutions</span>
+        <h2 class="sec-title light" id="solTitle">From Soil to Harvest, Our Full Tool Range</h2>
+      </div>
+      <div class="rows">
+        <a class="row" id="soil" href="/pages/dashboard.html#soil">
+          <span class="n">(01)</span>
+          <h3><span class="roll"><span>Soil Analysis</span><span>Soil Analysis</span></span></h3>
+          <p>Enter your field readings and see, value by value, whether they sit in the range a crop likes. You also get plain advice where something is off.</p>
+          <span class="go">Open analysis →</span>
+        </a>
+        <a class="row" id="crop" href="/pages/dashboard.html#crop">
+          <span class="n">(02)</span>
+          <h3><span class="roll"><span>Crop Recommendation</span><span>Crop Recommendation</span></span></h3>
+          <p>Get the best crop plus the top three choices, each with a confidence score, based on a model trained on 22 crops.</p>
+          <span class="go">Open prediction →</span>
+        </a>
+        <a class="row" href="/pages/upload.html">
+          <span class="n">(03)</span>
+          <h3><span class="roll"><span>Soil Photo</span><span>Soil Photo</span></span></h3>
+          <p>Upload a photo and the image model tells you the soil type (Alluvial, Black, Clay or Red) and the crops that usually suit it.</p>
+          <span class="go">Upload a photo →</span>
+        </a>
+        <a class="row" href="/pages/performance.html">
+          <span class="n">(04)</span>
+          <h3><span class="roll"><span>Model Insights</span><span>Model Insights</span></span></h3>
+          <p>See accuracy, precision, recall and F1, plus charts, so you know exactly how far to trust each result.</p>
+          <span class="go">View results →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="pills"><div class="pill-track" id="pillTrack"></div></section>
+
+    <!-- REVIEWS -->
+    <section class="reviews" id="reviews">
+      <div class="wrap rev-grid">
+        <div class="q-wrap" id="qWrap">
+          <span class="tag dark">People testimonials</span>
+          <div class="q-btns"><button class="round" id="qUp" aria-label="Previous">↑</button><button class="round" id="qDown" aria-label="Next">↓</button></div>
+          <div class="q-view" id="qView"><div class="q-list" id="qList"></div></div>
+          <small class="muted">Sample feedback written for this demo.</small>
+        </div>
+        <div class="wheat-box" id="wheatBox"><img class="wheat" id="wheat" src="/assets/img/wheat.png" alt=""></div>
+      </div>
+    </section>
+
+    <!-- 6. SHOP -->
+    <section class="shop" id="shop">
+      <div class="wrap">
+        <div class="shop-head">
+          <div><span class="tag dark">AgroSense shop</span><h2 class="sec-title" style="margin:0" id="shopTitle">Everything for a Healthier Field</h2></div>
+          <button class="cart-btn" id="cartBtn">🛒 Cart <b id="cartCount">0</b></button>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="p-grid" id="pGrid"></div>
+        <p class="muted" style="margin-top:20px;font-size:.82rem">Demo store: prices are sample values and no payment is taken.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. CONTACT -->
+  <footer class="footer" id="contact">
+    <img class="footer-bg" src="/assets/img/footer-bg.jpg" alt="">
+    <div class="f-big" id="fBig">AgroSense</div>
+    <div class="f-glass">
+      <div>
+        <p>Driven by curiosity. Grounded in data. Focused on better harvests.</p>
+        <a class="f-mail" href="mailto:hello@agrosense.app">hello@agrosense.app</a>
+        <a class="f-mail" href="tel:+918000012345">+91 80000 12345</a>
+        <div class="socials"><a class="y" href="#">Instagram</a><a href="#">Twitter</a><a href="#">Facebook</a><a href="#">LinkedIn</a></div>
+      </div>
+      <div>
+        <h4>Useful Links</h4>
+        <ul class="f-links">
+          <li><a href="#home">Home</a></li><li><a href="#about">About</a></li>
+          <li><a href="/pages/dashboard.html#soil">Soil Analysis</a></li>
+          <li><a href="/pages/dashboard.html#crop">Crop Prediction</a></li><li><a href="#shop">Shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Subscribe</h4>
+        <form class="sub" id="subForm">
+          <input type="email" id="subEmail" placeholder="Get news & updates" aria-label="Email">
+          <button type="submit" aria-label="Subscribe">✉</button>
+        </form>
+        <p class="small">Tips on soil health and seasonal crops, a few times a year.</p>
+        <p class="small copy">© 2026 AgroSense. Final-year project. All rights reserved.</p>
+      </div>
+    </div>
+    <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  </footer>
+
+  <!-- Overlays -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer">
+    <div class="panel-row"><h3>Your cart</h3><button class="round light" id="cartClose" aria-label="Close">✕</button></div>
+    <div class="cart-list" id="cartList"></div>
+    <div class="cart-total"><span>Total</span><b id="cartTotal">₹0</b></div>
+    <button class="btn-liquid" id="checkout">Checkout (demo)</button>
+  </aside>
+  <div class="search" id="search">
+    <div class="s-box">
+      <input id="searchInput" placeholder="Search pages, tools or products..." autocomplete="off">
+      <div class="s-list" id="searchList"></div>
+    </div>
+  </div>
+  <div class="search" id="modal"><div class="m-box"><video id="modalVideo" controls playsinline></video></div></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="/js/landing.js"></script>
+</body>
+</html>

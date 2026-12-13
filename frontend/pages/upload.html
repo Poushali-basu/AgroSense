@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Upload a soil photo and get instant soil type detection and crop suggestions with AgroSense.">
+  <title>Upload Photo · AgroSense</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/inner.css">
+</head>
+<body>
+
+  <div class="ambient ambient-1" aria-hidden="true"></div>
+  <div class="ambient ambient-2" aria-hidden="true"></div>
+
+  <button class="mobile-nav-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+  <div class="app">
+
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="sidebar" id="sidebar">
+      <a href="/pages/dashboard.html" class="brand">
+        <div class="brand-icon" aria-hidden="true">🌱</div>
+        <span class="brand-name">Agro<span>Sense</span></span>
+      </a>
+      <span class="nav-label">Main</span>
+      <nav class="nav" id="nav" aria-label="Main navigation"></nav>
+      <div class="sidebar-footer" id="sidebarFooter">
+        <div class="user-pill">
+          <div class="user-avatar" id="userAvatar">?</div>
+          <div class="user-info">
+            <span class="user-name" id="sidebarUsername">Loading…</span>
+            <span class="user-role">Farmer / Analyst</span>
+          </div>
+        </div>
+        <button class="btn-logout" id="logoutBtn" type="button">⇦ Sign out</button>
+      </div>
+    </aside>
+
+    <!-- ══ MAIN CONTENT ══ -->
+    <main class="content">
+
+      <!-- Page header -->
+      <header class="page-head anim-fade-up">
+        <h1>Upload a <span class="hi">soil photo</span></h1>
+        <p>
+          Our vision model classifies the soil type — Alluvial, Black, Clay or Red —
+          and surfaces crops that typically thrive in those conditions.
+        </p>
+        <div class="stat-row" style="margin-top:8px;">
+          <span class="chip ok">4 soil types</span>
+          <span class="chip info">📸 JPG · PNG · WEBP</span>
+          <span class="chip ok">Up to 5 MB</span>
+        </div>
+      </header>
+
+      <div class="grid-2">
+
+        <!-- Upload card -->
+        <section class="glass card anim-fade-up" aria-labelledby="uploadHeading">
+
+          <div class="panel-head">
+            <div>
+              <div class="section-heading">Step 1</div>
+              <h2 id="uploadHeading">Choose a photo</h2>
+            </div>
+          </div>
+
+          <!-- Drop zone -->
+          <label class="drop" id="drop" for="file" tabindex="0" role="button"
+                 aria-label="Click to choose or drag a soil photo">
+            <span class="drop-icon" aria-hidden="true">📷</span>
+            <b id="dropText">Click to choose, or drag a photo here</b>
+            <span class="drop-hint">JPG, PNG or WEBP · max 5 MB</span>
+          </label>
+          <input type="file" id="file" accept="image/*" class="hidden" aria-label="Choose soil photo">
+          <img id="preview" class="preview hidden" alt="Selected soil photo">
+
+          <div class="row-actions">
+            <button class="btn btn-primary" id="analyseBtn" disabled>
+              <span>🔍</span> Analyse photo
+            </button>
+            <button class="btn btn-ghost btn-sm" id="clearBtn" type="button" style="display:none;">✕ Clear</button>
+          </div>
+
+          <div class="notice" style="margin-top:16px;" role="note">
+            <span aria-hidden="true">ℹ️</span>
+            <span>
+              A photo reveals <strong>soil type and colour only</strong>.
+              It cannot measure N, P, K or pH.
+              For precise nutrient analysis, use
+              <a href="/pages/dashboard.html" style="color:var(--clr-amber);font-weight:600;text-decoration:none;">Soil Analysis</a>
+              on the Dashboard.
+            </span>
+          </div>
+        </section>
+
+        <!-- Result card -->
+        <section class="glass card anim-fade-up" style="animation-delay:0.1s;" aria-labelledby="resultHeading">
+
+          <div class="panel-head">
+            <div>
+              <div class="section-heading">Step 2</div>
+              <h2 id="resultHeading">Result</h2>
+            </div>
+          </div>
+
+          <div class="result" id="result" aria-live="polite">
+            <!-- Empty state -->
+            <div id="emptyState" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;gap:16px;text-align:center;">
+              <span style="font-size:3.5rem;filter:grayscale(0.4);" aria-hidden="true">🌍</span>
+              <div>
+                <p style="font-weight:700;color:var(--text-primary);">No photo analysed yet</p>
+                <p class="muted" style="font-size:0.85rem;margin-top:6px;">Upload a soil photo on the left to see the result here.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- How it works section -->
+      <section class="glass card anim-fade-up" style="animation-delay:0.2s;" aria-labelledby="howHeading">
+        <div class="panel-head">
+          <div>
+            <div class="section-heading">Guide</div>
+            <h2 id="howHeading">How it works</h2>
+          </div>
+        </div>
+        <div class="grid-3" style="gap:20px;margin-top:8px;">
+          <div style="display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:var(--r-md);background:rgba(255,255,255,0.03);border:1px solid var(--border);">
+            <span style="font-size:1.8rem;" aria-hidden="true">📸</span>
+            <h4>1. Choose photo</h4>
+            <p class="muted" style="font-size:0.83rem;">Select a clear, well-lit image of bare soil (not covered by plants or debris).</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:var(--r-md);background:rgba(255,255,255,0.03);border:1px solid var(--border);">
+            <span style="font-size:1.8rem;" aria-hidden="true">🤖</span>
+            <h4>2. Model analyses</h4>
+            <p class="muted" style="font-size:0.83rem;">Our CNN classifies the soil as Alluvial, Black, Clay, or Red based on colour and texture.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:var(--r-md);background:rgba(255,255,255,0.03);border:1px solid var(--border);">
+            <span style="font-size:1.8rem;" aria-hidden="true">🌾</span>
+            <h4>3. Get suggestions</h4>
+            <p class="muted" style="font-size:0.83rem;">Suitable crops for that soil type are listed, giving you actionable growing guidance.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toasts" aria-live="assertive"></div>
+
+  <div id="sidebarOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:150;backdrop-filter:blur(4px);" aria-hidden="true"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/upload.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="/js/inner.js"></script>
+  <script>
+    const toggle  = document.getElementById('mobileToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    toggle?.addEventListener('click', () => {
+      const isOpen = sidebar.classList.toggle('open');
+      overlay.style.display = isOpen ? 'block' : 'none';
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    overlay?.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.style.display = 'none';
+    });
+
+    // Clear button
+    const clearBtn = document.getElementById('clearBtn');
+    const fileInput = document.getElementById('file');
+    const preview   = document.getElementById('preview');
+    const dropText  = document.getElementById('dropText');
+    const analyseBtn = document.getElementById('analyseBtn');
+    clearBtn?.addEventListener('click', () => {
+      fileInput.value = '';
+      preview.classList.add('hidden');
+      preview.src = '';
+      dropText.textContent = 'Click to choose, or drag a photo here';
+      analyseBtn.disabled = true;
+      clearBtn.style.display = 'none';
+    });
+    fileInput?.addEventListener('change', () => {
+      if (fileInput.files.length) clearBtn.style.display = '';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.pkl binary
+*.keras binary
+*.db binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.mp4 binary

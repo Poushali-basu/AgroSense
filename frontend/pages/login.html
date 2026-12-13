@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in · AgroSense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/login3d.css">
+</head>
+<body>
+
+  <!-- Background: still image + video + gif, then a dark shade and floating leaves -->
+  <div class="stage" aria-hidden="true">
+    <img class="layer bg-img" data-depth="14" src="/assets/img/login-bg.jpg" alt="">
+    <video class="layer bg-video" data-depth="22" autoplay muted loop playsinline preload="auto">
+      <source src="/assets/video/login-bg.mp4" type="video/mp4">
+    </video>
+    <img class="layer bg-gif" data-depth="34" src="/assets/img/login-fx.gif" alt="">
+    <div class="shade"></div>
+    <div class="leaves" id="leaves"></div>
+  </div>
+
+  <main class="page">
+    <a class="brand" href="/pages/login.html"><span class="logo-mark"></span>AgroSense</a>
+
+    <!-- Left: headline -->
+    <section class="hero">
+      <p class="eyebrow">Smart agriculture platform</p>
+      <h1>Know your soil.<br><em>Choose the right crop.</em></h1>
+      <p class="lead">Check your soil readings, upload a photo, and get crop suggestions
+        from a machine-learning model trained on 2,200 records. Made for farmers,
+        students and anyone curious about growing things.</p>
+      <div class="stats">
+        <div><b>22</b><span>Crops supported</span></div>
+        <div><b>2.2K</b><span>Training records</span></div>
+        <div><b>99%</b><span>Model accuracy</span></div>
+      </div>
+    </section>
+
+    <!-- Right: glass login box -->
+    <div class="tilt" id="tilt">
+      <section class="card" id="card">
+        <h2 id="title">Welcome back</h2>
+        <p class="sub" id="subtitle">Log in to your account to continue.</p>
+
+        <div class="tabs" role="tablist" aria-label="Log in or create account">
+          <button type="button" class="active" data-mode="login" role="tab" aria-selected="true">Log in</button>
+          <button type="button" data-mode="register" role="tab" aria-selected="false">Create account</button>
+        </div>
+
+        <form id="authForm" novalidate>
+          <label class="field">Username
+            <input type="text" id="username" autocomplete="username" placeholder="your username" required>
+          </label>
+          <label class="field">Password
+            <input type="password" id="password" autocomplete="current-password" placeholder="••••••••" required>
+          </label>
+          <label class="field hidden" id="confirmBox">Confirm password
+            <input type="password" id="confirm" autocomplete="new-password" placeholder="••••••••">
+          </label>
+          <p class="error-text" id="msg" role="alert" aria-live="polite"></p>
+          <button class="btn-login" type="submit" id="submitBtn">Log in</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

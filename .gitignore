@@ -1,0 +1,17 @@
+# Python environments and caches
+venv/
+venv312/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets and local data (never upload these)
+backend/secret.key
+backend/*.db
+backend/uploads/
+.env
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db

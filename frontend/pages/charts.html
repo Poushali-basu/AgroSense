@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AgroSense model charts — compare accuracy, feature importance, cross-validation, F1 scores, and confusion matrix.">
+  <title>Charts · AgroSense</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/inner.css">
+</head>
+<body>
+
+  <div class="ambient ambient-1" aria-hidden="true"></div>
+  <div class="ambient ambient-2" aria-hidden="true"></div>
+
+  <button class="mobile-nav-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+  <div class="app">
+
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="sidebar" id="sidebar">
+      <a href="/pages/dashboard.html" class="brand">
+        <div class="brand-icon" aria-hidden="true">🌱</div>
+        <span class="brand-name">Agro<span>Sense</span></span>
+      </a>
+      <span class="nav-label">Main</span>
+      <nav class="nav" id="nav" aria-label="Main navigation"></nav>
+      <div class="sidebar-footer" id="sidebarFooter">
+        <div class="user-pill">
+          <div class="user-avatar" id="userAvatar">?</div>
+          <div class="user-info">
+            <span class="user-name" id="sidebarUsername">Loading…</span>
+            <span class="user-role">Farmer / Analyst</span>
+          </div>
+        </div>
+        <button class="btn-logout" id="logoutBtn" type="button">⇦ Sign out</button>
+      </div>
+    </aside>
+
+    <!-- ══ MAIN ══ -->
+    <main class="content">
+
+      <header class="page-head anim-fade-up">
+        <div class="page-head-row">
+          <div>
+            <h1>Model <span class="hi">Charts</span></h1>
+            <p>Visual breakdown of model performance — the same numbers as the Performance page, in graph form.</p>
+          </div>
+          <div class="stat-row">
+            <span class="stat-chip"><span class="dot"></span>Chart.js powered</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Warning if Chart.js fails -->
+      <div class="notice hidden" id="chartWarn" role="alert">
+        <span aria-hidden="true">⚠️</span>
+        <span>The chart library could not load. Check your internet connection and refresh the page.</span>
+      </div>
+
+      <!-- Chart grid -->
+      <div class="chart-grid">
+
+        <!-- Model accuracy comparison -->
+        <section class="glass card anim-fade-up" aria-labelledby="compareHeading" style="animation-delay:0.05s;">
+          <div class="panel-head" style="padding-bottom:12px;margin-bottom:0;">
+            <div>
+              <div class="section-heading">Accuracy</div>
+              <h3 id="compareHeading">Model comparison (test accuracy %)</h3>
+            </div>
+            <span class="badge">Test set</span>
+          </div>
+          <p class="muted" style="font-size:0.78rem;margin-top:4px;">Axis starts at 90 % so small differences are visible.</p>
+          <div class="chart-box"><canvas id="cCompare" aria-label="Model comparison bar chart"></canvas></div>
+        </section>
+
+        <!-- Feature importance -->
+        <section class="glass card anim-fade-up" aria-labelledby="importanceHeading" style="animation-delay:0.1s;">
+          <div class="panel-head" style="padding-bottom:12px;margin-bottom:0;">
+            <div>
+              <div class="section-heading">Importance</div>
+              <h3 id="importanceHeading">What matters most to the model</h3>
+            </div>
+            <span class="badge lime">Random Forest</span>
+          </div>
+          <p class="muted" style="font-size:0.78rem;margin-top:4px;">Feature importance (%) from a Random Forest estimator.</p>
+          <div class="chart-box"><canvas id="cImportance" aria-label="Feature importance bar chart"></canvas></div>
+        </section>
+
+        <!-- Cross-validation -->
+        <section class="glass card anim-fade-up" aria-labelledby="cvHeading" style="animation-delay:0.15s;">
+          <div class="panel-head" style="padding-bottom:12px;margin-bottom:0;">
+            <div>
+              <div class="section-heading">Stability</div>
+              <h3 id="cvHeading">Cross-validation score per fold (%)</h3>
+            </div>
+            <span class="badge">5-fold CV</span>
+          </div>
+          <div class="chart-box"><canvas id="cCv" aria-label="Cross-validation line chart"></canvas></div>
+        </section>
+
+        <!-- F1 per crop -->
+        <section class="glass card anim-fade-up" aria-labelledby="f1Heading" style="animation-delay:0.2s;">
+          <div class="panel-head" style="padding-bottom:12px;margin-bottom:0;">
+            <div>
+              <div class="section-heading">F1 Score</div>
+              <h3 id="f1Heading">F1-score for each crop (%)</h3>
+            </div>
+            <span class="badge lime">Per class</span>
+          </div>
+          <div class="chart-box"><canvas id="cF1" aria-label="F1 score bar chart"></canvas></div>
+        </section>
+
+        <!-- Confusion matrix (wide) -->
+        <section class="glass card wide anim-fade-up" aria-labelledby="cmHeading" style="animation-delay:0.25s;">
+          <div class="panel-head">
+            <div>
+              <div class="section-heading">Confusion matrix</div>
+              <h3 id="cmHeading">Crop prediction model — test set</h3>
+            </div>
+            <span class="badge">Rows = true crop</span>
+          </div>
+          <p class="muted" style="font-size:0.78rem;margin-top:-8px;margin-bottom:12px;">
+            Green diagonal cells are correct predictions. Yellow off-diagonal cells are mistakes.
+            Hover a column header for the full crop name.
+          </p>
+          <div class="table-wrap" id="cm"></div>
+        </section>
+
+        <!-- Soil model training curves (hidden until data loads) -->
+        <section class="glass card wide hidden" id="soilCharts" aria-labelledby="soilChartHeading">
+          <div class="panel-head">
+            <div>
+              <div class="section-heading">Soil photo model</div>
+              <h3 id="soilChartHeading">Training curves (accuracy &amp; loss)</h3>
+            </div>
+            <span class="badge amber">CNN</span>
+          </div>
+          <div class="chart-box"><canvas id="cSoil" aria-label="Soil model training curves"></canvas></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <div id="toasts" aria-live="assertive"></div>
+  <div id="sidebarOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:150;backdrop-filter:blur(4px);" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="/js/inner.js"></script>
+  <script>
+    const toggle  = document.getElementById('mobileToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    toggle?.addEventListener('click', () => {
+      const isOpen = sidebar.classList.toggle('open');
+      overlay.style.display = isOpen ? 'block' : 'none';
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    overlay?.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
