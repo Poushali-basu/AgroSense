@@ -29,7 +29,7 @@
     "precision_macro": 99.17,
     "recall_macro": 99.09,
     "f1_macro": 99.09,
-    "train_seconds": 3.71
+    "train_seconds": 3.09
   },
   "model_comparison": [
     {
@@ -40,17 +40,17 @@
     {
       "model": "Random Forest",
       "accuracy": 99.55,
-      "train_seconds": 0.57
+      "train_seconds": 0.55
     },
     {
       "model": "Extra Trees",
       "accuracy": 99.55,
-      "train_seconds": 0.41
+      "train_seconds": 0.46
     },
     {
       "model": "Gradient Boosting",
       "accuracy": 98.86,
-      "train_seconds": 3.19
+      "train_seconds": 2.6
     }
   ],
   "per_crop": [

@@ -1,4 +1,4 @@
-
+import os
 import json
 import math
 import secrets
@@ -20,7 +20,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 BASE_DIR = Path(__file__).resolve().parent
 FRONTEND_DIR = BASE_DIR.parent / "frontend"
 MODEL_DIR = BASE_DIR / "model"
-DB_FILE = BASE_DIR / "agrosense.db"
+DB_FILE = Path(os.environ.get("DB_PATH") or BASE_DIR / "agrosense.db")
 SECRET_FILE = BASE_DIR / "secret.key"
 
 # The frontend folder is served by Flask itself, so pages and API share
@@ -37,7 +37,7 @@ def load_secret():
     return SECRET_FILE.read_text().strip()
 
 
-app.secret_key = load_secret()
+app.secret_key = os.environ.get("SECRET_KEY") or load_secret()
 
 FEATURES = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]
 LABELS = {"N": "Nitrogen", "P": "Phosphorus", "K": "Potassium",
@@ -372,6 +372,8 @@ def soil_analysis():
 @app.post("/api/upload-soil")
 @login_required
 def upload_soil():
+    if soil["model"] is None and soil["error"] is None:
+        load_soil_model()
     if soil["model"] is None:
         return jsonify(error=soil["error"] or "Soil photo model is not loaded."), 503
 
@@ -447,7 +449,12 @@ def too_big(_e):
 
 # ------------------------------------------------------------------
 init_db()
-load_soil_model()
+if os.environ.get("LAZY_SOIL") == "1":      # on small servers, load the photo model only when first used
+    _mf = MODEL_DIR / "soil_metrics.json"
+    if _mf.exists():
+        soil["metrics"] = read_json(_mf)
+else:
+    load_soil_model()
 
 if __name__ == "__main__":
     print("\nCrop model : loaded")

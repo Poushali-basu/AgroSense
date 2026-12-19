@@ -8,7 +8,7 @@ Soil analysis and crop recommendation website. Flask backend, plain HTML/CSS/JS 
 
 ## Run it
 
-1. Install Python 3.12 (TensorFlow does not support 3.14 yet).
+1. Install Python 3.12.7 (TensorFlow does not support 3.14 yet).
 2. Create and activate a virtual environment, then install the packages:
    ```bash
    py -3.12 -m venv venv312

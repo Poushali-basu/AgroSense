@@ -18,7 +18,7 @@
   /* ---------- page transition ---------- */
   let wipe, bar;
   function initWipe() {
-    wipe = make(`<div class="wipe"><div class="wipe-in"><b class="wipe-logo">AgriSense</b>
+    wipe = make(`<div class="wipe"><div class="wipe-in"><b class="wipe-logo">AgroSense</b>
       <span class="wipe-name"></span><i class="wipe-bar"><u></u></i></div></div>`);
     document.body.appendChild(wipe);
     if (!hasG) { wipe.remove(); wipe = null; return; }
